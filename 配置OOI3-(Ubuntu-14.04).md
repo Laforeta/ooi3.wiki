@@ -41,7 +41,7 @@
       location / {
         gzip_vary on;
         gzip_proxied any;
-        gzip_types text/html text/plain text/javascript text/css application/javascript application/x-javascript;
+        gzip_types text/html text/plain text/javascript text/css application/javascript;
     
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -51,7 +51,6 @@
         proxy_pass http://127.0.0.1:9999;
       }
     
-      add_header X-Powered-By Kitakami;
       access_log /var/log/nginx/ooi3.access.log;
       error_log /var/log/nginx/ooi3.error.log;
     }
@@ -64,3 +63,9 @@
 
     service supervisor restart
     service nginx restart
+
+如果使用多台主机做集群的话，请务必确保各台机器上的OOI_SECRET_KEY是完全一致的。
+
+如果《艦隊これくしょん -艦これ》游戏进行了维护或进行了在线的hotfix，请重启ooi3以获取最新的api_start2内容：
+
+    superviosrctl restart ooi3
