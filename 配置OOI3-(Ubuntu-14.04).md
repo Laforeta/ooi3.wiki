@@ -57,7 +57,7 @@
 
 启用改配置文件：
 
-    ln -s /etc/nginx/sites-available/ooi3.conf /etc/nginx/sites-enable/
+    ln -s /etc/nginx/sites-available/ooi3.conf /etc/nginx/sites-enabled/
 
 启动supervisor和nginx服务：
 
