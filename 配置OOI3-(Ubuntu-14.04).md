@@ -68,4 +68,5 @@
 
 如果《艦隊これくしょん -艦これ》游戏进行了维护或进行了在线的hotfix，请重启ooi3以获取最新的api_start2内容：
 
-    supervisorctl restart ooi3
+    supervisorctl
+    restart ooi3
